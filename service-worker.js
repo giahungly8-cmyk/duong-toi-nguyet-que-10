@@ -4,7 +4,7 @@
  * - Stale-while-revalidate cho CSS, JS, icon và data/*.json để tải siêu nhanh trên 4G và chơi offline.
  * - Tuyệt đối KHÔNG cache request Firebase / Google APIs.
  */
-const CACHE_NAME = "dtnq10-static-v1.0.2";
+const CACHE_NAME = "dtnq10-static-v1.0.3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -70,7 +70,8 @@ self.addEventListener("fetch", (event) => {
   const isFreshPath =
     url.pathname.endsWith("/") ||
     url.pathname.endsWith("/index.html") ||
-    url.pathname.endsWith("/config.js") ||
+    url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".css") ||
     url.pathname.endsWith("/manifest.json");
 
   if (isFreshPath) {

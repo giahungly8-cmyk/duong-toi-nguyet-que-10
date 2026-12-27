@@ -206,9 +206,35 @@
     if (prevHost !== state.isHost && listeners.onHostChange) {
       listeners.onHostChange(state.isHost);
     }
-    if (listeners.onState) {
-      listeners.onState(state.room, getStatus());
+    // Vẽ/chấm ở nhịp sau, gộp lại: tránh Firebase gọi lồng nhau giữa lúc đang chấm điểm
+    if (!emitQueued) {
+      emitQueued = true;
+      setTimeout(function () {
+        emitQueued = false;
+        if (state.room && listeners.onState) listeners.onState(state.room, getStatus());
+      }, 0);
     }
+  }
+  var emitQueued = false;
+  function clean(o) { return o == null ? null : JSON.parse(JSON.stringify(o)); }
+  function mergeSnap(k, val) {
+    if (!val && (k === "currentQuestion" || k === "currentReveal")) return null;
+    var next = val || (k === "seats" ? emptySeats() : {});
+    var old = state.room[k];
+    if (k === "seats" && old) for (var i = 0; i < 4; i++) {
+      var o = old[i], n = next[i];
+      if (o && n && o !== n && o.playerId === n.playerId) {
+        Object.keys(o).forEach(function (x) { if (!(x in n)) delete o[x]; });
+        next[i] = Object.assign(o, n);
+      }
+    }
+    // Đáp án của Bot chỉ nằm ở máy chủ phòng, không để dữ liệu mạng ghi đè mất
+    if (k === "answers" && old) Object.keys(old).forEach(function (rk) {
+      Object.keys(old[rk] || {}).forEach(function (pid) {
+        if (old[rk][pid].isBot) { next[rk] = next[rk] || {}; next[rk][pid] = next[rk][pid] || old[rk][pid]; }
+      });
+    });
+    return next;
   }
 
   function getStatus() {
@@ -715,7 +741,7 @@
 
     ["meta", "settings", "seats", "spectators", "presence", "match", "currentQuestion", "currentReveal", "buzz", "answers", "votes"].forEach(function (k) {
       bindFb(fbRoomRef.child(k), "value", function (snap) {
-        state.room[k] = snap.val() || (k === "seats" ? emptySeats() : {});
+        state.room[k] = mergeSnap(k, snap.val());
         emitState();
       });
     });
@@ -969,7 +995,7 @@
     if (!state.room || !state.isHost) return;
     state.room.seats = seatsObj;
     if (state.mode === "firebase" && fbRoomRef) {
-      fbRoomRef.child("seats").set(seatsObj);
+      fbRoomRef.child("seats").set(clean(seatsObj));
     } else if (state.mode === "local_bc") {
       saveBcSnapshot();
       broadcastBc({ type: "state", room: state.room });
@@ -991,7 +1017,7 @@
     if (!state.room || !state.isHost) return;
     state.room.match = matchObj;
     if (state.mode === "firebase" && fbRoomRef) {
-      fbRoomRef.child("match").set(matchObj);
+      fbRoomRef.child("match").set(clean(matchObj));
     } else if (state.mode === "local_bc") {
       saveBcSnapshot();
       broadcastBc({ type: "state", room: state.room });
@@ -1005,9 +1031,9 @@
     state.room.currentQuestion = pubQ;
     state.room.currentReveal = null;
     if (state.mode === "firebase" && fbRoomRef) {
-      fbRoomRef.child("hostSecrets").set(secretObj || null);
+      fbRoomRef.child("hostSecrets").set(clean(secretObj || null));
       fbRoomRef.child("currentReveal").remove();
-      fbRoomRef.child("currentQuestion").set(pubQ);
+      fbRoomRef.child("currentQuestion").set(clean(pubQ));
     } else if (state.mode === "local_bc") {
       saveBcSnapshot();
       broadcastBc({ type: "state", room: state.room });
@@ -1018,7 +1044,7 @@
     if (!state.room || !state.isHost) return;
     state.room.currentReveal = revealObj;
     if (state.mode === "firebase" && fbRoomRef) {
-      fbRoomRef.child("currentReveal").set(revealObj);
+      fbRoomRef.child("currentReveal").set(clean(revealObj));
     } else if (state.mode === "local_bc") {
       saveBcSnapshot();
       broadcastBc({ type: "state", room: state.room });

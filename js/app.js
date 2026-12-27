@@ -664,8 +664,11 @@
           global.MathParser.escapeHtml(owner ? owner.name : "") + " chọn gói môn…</div>";
       }
       content += "</div>";
-      center.innerHTML = content;
-      bindStageHandlers(room, status);
+      if (center.__sig !== (m.roundKey || "") + content) {
+        center.__sig = (m.roundKey || "") + content;
+        center.innerHTML = content;
+        bindStageHandlers(room, status);
+      }
       updateActionBar(room, status, readLocked);
       return;
     }
@@ -692,8 +695,11 @@
           (status.role === "spectator" ? "Khán giả đang xem trực tiếp kết quả bình chọn…" : "Các bạn cùng phòng đang chấm bài của bạn…") + "</div>") +
         '<div style="font-size:0.78rem;color:var(--accent-gold);">Đã nhận ' + voteVals.length + " phiếu bình chọn.</div>" +
         "</div>";
-      center.innerHTML = content;
-      bindStageHandlers(room, status);
+      if (center.__sig !== (m.roundKey || "") + content) {
+        center.__sig = (m.roundKey || "") + content;
+        center.innerHTML = content;
+        bindStageHandlers(room, status);
+      }
       updateActionBar(room, status, false);
       return;
     }
@@ -744,8 +750,11 @@
           : "") +
         (reveal ? buildExplainPanel(reveal, m) : "") +
         "</div>";
-      center.innerHTML = content;
-      bindStageHandlers(room, status);
+      if (center.__sig !== (m.roundKey || "") + content) {
+        center.__sig = (m.roundKey || "") + content;
+        center.innerHTML = content;
+        bindStageHandlers(room, status);
+      }
       updateActionBar(room, status, readLocked);
       return;
     }
@@ -798,6 +807,10 @@
       ttBoardHtml +
       (reveal ? buildExplainPanel(reveal, m) : "") +
       "</div>";
+
+    var sig = (m.roundKey || "") + content;
+    if (center.__sig === sig) { updateActionBar(room, status, readLocked); return; }
+    center.__sig = sig;
 
     // Giữ lại node video nếu vẫn cùng 1 câu để không làm giật / reset progress
     var prevVideoWrap = (q && q.video && lastVideoMountedId === q.id && center.querySelector(".video-wrap"))
@@ -1037,6 +1050,7 @@
   function startTimerLoop() {
     if (timerRaf) cancelAnimationFrame(timerRaf);
     function tick() {
+      timerRaf = requestAnimationFrame(tick); // đặt trước để đồng hồ không chết nếu có lỗi
       var room = global.Network.getRoom();
       if (activeScreen === "game" && room && room.match && room.match.timer) {
         var m = room.match;
@@ -1088,7 +1102,6 @@
           }
         }
       }
-      timerRaf = requestAnimationFrame(tick);
     }
     timerRaf = requestAnimationFrame(tick);
   }
