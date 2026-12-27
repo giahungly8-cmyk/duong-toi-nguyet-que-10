@@ -134,6 +134,16 @@
   var hostWatchTimer = null;
   var localHostSecret = null;
 
+  // Khóa đọc đề không bao giờ quá READ_LOCK_MS kể từ lúc máy này nhận câu (chống lệch giờ)
+  var lockSeen = {};
+  function readLockLeft(m) {
+    var t = m && m.timer;
+    if (!t || !t.readEndAt) return 0;
+    var key = (m.roundKey || "") + "|" + t.readEndAt;
+    if (!lockSeen[key]) lockSeen[key] = Date.now();
+    return Math.max(0, Math.min(t.readEndAt - serverNow(), cfg.READ_LOCK_MS - (Date.now() - lockSeen[key])));
+  }
+
   function serverNow() {
     return Date.now() + (state.mode === "firebase" ? state.serverTimeOffset : 0);
   }
@@ -1269,6 +1279,7 @@
   global.Network = {
     setListeners: setListeners,
     serverNow: serverNow,
+    readLockLeft: readLockLeft,
     getStatus: getStatus,
     getRoom: function () { return state.room; },
     parseInviteParams: parseInviteParams,

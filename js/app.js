@@ -584,7 +584,8 @@
     if (!room || !room.match) return;
     var m = room.match;
     var q = room.currentQuestion || null;
-    var reveal = room.currentReveal || null;
+    // Chỉ dùng đáp án khi đúng pha công bố, tránh đáp án câu cũ khóa câu mới
+    var reveal = m.subPhase === "reveal" ? (room.currentReveal || null) : null;
 
     if (m.toastMsg && m.toastMsg !== lastToastMsgSeen) {
       lastToastMsgSeen = m.toastMsg;
@@ -634,7 +635,7 @@
     }
 
     var now = global.Network.serverNow();
-    var readLocked = !!(m.timer && m.timer.readEndAt && now < m.timer.readEndAt);
+    var readLocked = global.Network.readLockLeft(m) > 0;
     localReadLocked = readLocked;
 
     var center = $("stage-center");
@@ -1069,8 +1070,8 @@
           txt.textContent = Math.ceil(remExp / 1000);
           phLbl.textContent = tm.paused ? "Đang tạm dừng đọc giải thích" : "Đang hiển thị đáp án & giải thích";
           ring.className = "timer-ring";
-        } else if (tm.readEndAt && now < tm.readEndAt) {
-          var remR = Math.max(0, tm.readEndAt - now);
+        } else if (global.Network.readLockLeft(m) > 0) {
+          var remR = global.Network.readLockLeft(m);
           var secR = Math.ceil(remR / 1000);
           txt.textContent = secR;
           arc.style.stroke = "#fbbf24";

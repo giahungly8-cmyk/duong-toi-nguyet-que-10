@@ -1640,7 +1640,7 @@
     if (!r || !r.match) return;
     var m = r.match;
     var now = global.Network.serverNow();
-    if (m.timer && now < m.timer.readEndAt) return; // Khóa cứng trong 4s đọc đề!
+    if (global.Network.readLockLeft(m) > 0) return; // Khóa cứng trong 4s đọc đề!
 
     if (m.subPhase === "r1_solo" || m.subPhase === "r2_row" || m.subPhase === "r3_play") {
       global.Network.submitAnswer(m.roundKey, { value: val, elapsedMs: Math.max(100, now - m.timer.readEndAt) });
@@ -1673,7 +1673,7 @@
     if (!r || !r.match) return { won: false };
     var m = r.match;
     var now = global.Network.serverNow();
-    if (m.timer && now < m.timer.readEndAt) return { won: false, reason: "locked_read" };
+    if (global.Network.readLockLeft(m) > 0) return { won: false, reason: "locked_read" };
     var seat = r.seats[String(status.mySlot)];
     if (!seat) return { won: false };
 
