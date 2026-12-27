@@ -1,0 +1,209 @@
+/* ==========================================================================
+   theme.css — Biến màu, 3 chủ đề trường quay, 4 cấp độ khó & khả năng truy cập
+   ========================================================================== */
+
+:root {
+  /* Fonts (fallback sắc nét khi offline) */
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Montserrat", "Be Vietnam Pro", system-ui, sans-serif;
+
+  /* Theme mặc định: Olympia (Xanh đêm + Cyan LED + Vàng kim) */
+  --bg-deep: #02091c;
+  --bg-mid: #072059;
+  --bg-high: #0f3d91;
+  --surface: rgba(8, 28, 72, 0.84);
+  --surface-strong: rgba(5, 18, 48, 0.94);
+  --surface-glass: rgba(15, 48, 112, 0.56);
+  --border-glow: rgba(56, 189, 248, 0.42);
+  --border-subtle: rgba(148, 210, 255, 0.22);
+
+  --accent-primary: #38bdf8;
+  --accent-secondary: #22d3ee;
+  --accent-gold: #facc15;
+  --accent-gold-deep: #d97706;
+  --accent-warm: #f59e0b;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+
+  /* Màu sắc theo từng vòng thi (cập nhật bằng data-round trên #app) */
+  --round-glow: rgba(56, 189, 248, 0.34);
+  --round-accent: #38bdf8;
+
+  /* 4 Cấp độ khó */
+  --diff-easy: #22c55e;
+  --diff-medium: #38bdf8;
+  --diff-hard: #f59e0b;
+  --diff-master: #ef4444;
+
+  /* Trạng thái trả lời (CHỈ gắn sau khi chốt/hết giờ) */
+  --ok: #10b981;
+  --ok-bg: rgba(16, 185, 129, 0.24);
+  --err: #ef4444;
+  --err-bg: rgba(239, 68, 68, 0.22);
+  --warn: #f59e0b;
+
+  /* Bục thí sinh kim loại */
+  --podium-top: linear-gradient(180deg, rgba(30, 64, 130, 0.95) 0%, rgba(10, 24, 58, 0.98) 100%);
+  --podium-rim: rgba(148, 210, 255, 0.45);
+  --led-score-color: #fde047;
+
+  /* Nút Chuông vòm đỏ–bạc */
+  --bell-red-1: #ff5b6c;
+  --bell-red-2: #dc2626;
+  --bell-red-3: #7f1d1d;
+
+  /* Cỡ chữ động */
+  --ui-scale: 1;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-led: 0 0 28px rgba(56, 189, 248, 0.26), 0 12px 32px rgba(2, 9, 28, 0.65);
+
+  /* Safe areas iOS/Android */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+/* Theme 2: Hoàng Kim Chung Kết */
+[data-theme="gold"] {
+  --bg-deep: #140b02;
+  --bg-mid: #3a1f04;
+  --bg-high: #783f07;
+  --surface: rgba(45, 24, 6, 0.86);
+  --surface-strong: rgba(26, 14, 4, 0.95);
+  --surface-glass: rgba(88, 48, 12, 0.56);
+  --border-glow: rgba(250, 204, 21, 0.52);
+  --border-subtle: rgba(253, 224, 71, 0.25);
+  --accent-primary: #facc15;
+  --accent-secondary: #fbbf24;
+  --accent-gold: #fef08a;
+  --round-glow: rgba(250, 204, 21, 0.34);
+  --round-accent: #facc15;
+  --podium-top: linear-gradient(180deg, rgba(113, 63, 18, 0.94) 0%, rgba(28, 16, 4, 0.98) 100%);
+  --podium-rim: rgba(253, 224, 71, 0.5);
+  --shadow-led: 0 0 28px rgba(250, 204, 21, 0.28), 0 12px 32px rgba(20, 11, 2, 0.72);
+}
+
+/* Theme 3: Xanh Đêm / Cyber */
+[data-theme="cyber"] {
+  --bg-deep: #040314;
+  --bg-mid: #140b3b;
+  --bg-high: #1e1b6e;
+  --surface: rgba(16, 14, 48, 0.86);
+  --surface-strong: rgba(9, 8, 28, 0.96);
+  --surface-glass: rgba(42, 28, 98, 0.56);
+  --border-glow: rgba(45, 212, 191, 0.5);
+  --border-subtle: rgba(167, 139, 250, 0.28);
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #a78bfa;
+  --accent-gold: #fde047;
+  --round-glow: rgba(45, 212, 191, 0.34);
+  --round-accent: #2dd4bf;
+  --podium-top: linear-gradient(180deg, rgba(46, 16, 101, 0.92) 0%, rgba(10, 10, 34, 0.98) 100%);
+  --podium-rim: rgba(45, 212, 191, 0.5);
+  --shadow-led: 0 0 28px rgba(45, 212, 191, 0.28), 0 12px 32px rgba(4, 3, 20, 0.76);
+}
+
+/* Ánh sáng đổi theo từng vòng thi */
+[data-round="lobby"],
+[data-round="intro"] {
+  --round-glow: rgba(250, 204, 21, 0.28);
+  --round-accent: #facc15;
+}
+[data-round="r1"] {
+  --round-glow: rgba(34, 211, 238, 0.36);
+  --round-accent: #22d3ee;
+}
+[data-round="r2"] {
+  --round-glow: rgba(59, 130, 246, 0.4);
+  --round-accent: #60a5fa;
+}
+[data-round="r3"] {
+  --round-glow: rgba(245, 158, 11, 0.42);
+  --round-accent: #fbbf24;
+}
+[data-round="r4"] {
+  --round-glow: rgba(168, 85, 247, 0.36);
+  --round-accent: #c084fc;
+}
+[data-round="r4"][data-star="true"] {
+  --round-glow: rgba(250, 204, 21, 0.56);
+  --round-accent: #fde047;
+}
+[data-round="tie"] {
+  --round-glow: rgba(244, 63, 94, 0.44);
+  --round-accent: #fb7185;
+}
+[data-round="results"] {
+  --round-glow: rgba(250, 204, 21, 0.52);
+  --round-accent: #fde047;
+}
+
+/* Độ tương phản cao */
+[data-contrast="high"] {
+  --surface: #020817;
+  --surface-strong: #00040d;
+  --border-glow: #ffffff;
+  --border-subtle: rgba(255, 255, 255, 0.65);
+  --text-muted: #f1f5f9;
+  --text-dim: #e2e8f0;
+}
+
+/* Cỡ chữ */
+[data-font="sm"] { --ui-scale: 0.92; }
+[data-font="md"] { --ui-scale: 1; }
+[data-font="lg"] { --ui-scale: 1.12; }
+
+/* Nhãn màu cấp độ khó */
+.diff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid currentColor;
+  background: rgba(2, 9, 28, 0.65);
+  white-space: nowrap;
+}
+.diff-easy { color: var(--diff-easy); }
+.diff-medium { color: var(--diff-medium); }
+.diff-hard { color: var(--diff-hard); }
+.diff-master { color: var(--diff-master); }
+
+.mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.mode-pill.offline {
+  color: #e2e8f0;
+  background: rgba(71, 85, 105, 0.45);
+  border-color: rgba(148, 163, 184, 0.5);
+}
+.mode-pill.local_bc {
+  color: #fde68a;
+  background: rgba(217, 119, 6, 0.28);
+  border-color: rgba(251, 191, 36, 0.6);
+}
+.mode-pill.firebase {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.26);
+  border-color: rgba(52, 211, 153, 0.65);
+}
+.mode-pill.warn {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(248, 113, 113, 0.55);
+}

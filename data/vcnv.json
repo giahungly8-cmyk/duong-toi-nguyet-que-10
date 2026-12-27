@@ -1,0 +1,170 @@
+[
+  {
+    "id": "vcnv_01",
+    "title": "Dòng sông lịch sử",
+    "svgKey": "bach_dang",
+    "keyword": "BẠCH ĐẰNG",
+    "aliases": ["BACH DANG", "SONG BACH DANG", "SÔNG BẠCH ĐẰNG"],
+    "explain": "Sông Bạch Đằng chứng kiến 3 trận thủy chiến lẫy lừng (938 – Ngô Quyền, 981 – Lê Hoàn, 1288 – Trần Hưng Đạo) với kế bãi cọc theo thủy triều.",
+    "rows": [
+      {"clue": "Năm 938, vị tướng nào lãnh đạo đánh bại quân Nam Hán trên sông này?", "answer": "NGÔ QUYỀN", "aliases": ["NGO QUYEN"], "subject": "su"},
+      {"clue": "Hiện tượng thiên nhiên lên xuống theo chu kì do Mặt Trăng và Mặt Trời gây ra mà quân ta lợi dụng là gì?", "answer": "THỦY TRIỀU", "aliases": ["THUY TRIEU"], "subject": "ly"},
+      {"clue": "Năm 1288, ai là tổng chỉ huy đại phá quân Nguyên trên dòng sông lịch sử này?", "answer": "TRẦN HƯNG ĐẠO", "aliases": ["TRAN HUNG DAO", "TRAN QUOC TUAN"], "subject": "su"},
+      {"clue": "Dụng cụ phòng thủ bằng gỗ đầu nhọn bịt sắt cắm dưới lòng sông gọi là gì?", "answer": "CỌC GỖ", "aliases": ["COC GO", "BAI COC", "BÃI CỌC"], "subject": "su"}
+    ]
+  },
+  {
+    "id": "vcnv_02",
+    "title": "Định lý vàng hình học",
+    "svgKey": "pythagore",
+    "keyword": "PYTHAGORE",
+    "aliases": ["PYTAGO", "PI TA GO", "PITAGO", "PYTHAGORAS"],
+    "explain": "Định lý Pythagore: trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông ($c^2 = a^2 + b^2$).",
+    "rows": [
+      {"clue": "Trong tam giác vuông, cạnh đối diện với góc $90^\\circ$ gọi là gì?", "answer": "CẠNH HUYỀN", "aliases": ["CANH HUYEN"], "subject": "toan"},
+      {"clue": "Bộ ba số nguyên dương $(3; 4; 5)$ thỏa mãn $3^2 + 4^2 = 5^2$ có cạnh lớn nhất bằng bao nhiêu?", "answer": "NĂM", "aliases": ["5", "NAM"], "subject": "toan"},
+      {"clue": "Nhà toán học sáng lập định lý nổi tiếng này quê ở đất nước cổ đại nào?", "answer": "HY LẠP", "aliases": ["HY LAP"], "subject": "su"},
+      {"clue": "Tính $x = \\sqrt{6^2 + 8^2}$ (nhập số hoặc chữ):", "answer": "10", "aliases": ["MƯỜI", "MUOI"], "subject": "toan"}
+    ]
+  },
+  {
+    "id": "vcnv_03",
+    "title": "Hạt vi mô tạo vật chất",
+    "svgKey": "nguyen_tu",
+    "keyword": "NGUYÊN TỬ",
+    "aliases": ["NGUYEN TU", "ATOM"],
+    "explain": "Nguyên tử gồm hạt nhân mang điện dương (proton, neutron) và lớp vỏ mang điện âm (electron), trung hòa về điện.",
+    "rows": [
+      {"clue": "Loại hạt mang điện tích âm chuyển động quanh hạt nhân là gì?", "answer": "ELECTRON", "aliases": ["E"], "subject": "hoa"},
+      {"clue": "Hạt nằm trong hạt nhân và KHÔNG mang điện tích là gì?", "answer": "NEUTRON", "aliases": ["N", "NO TRON"], "subject": "hoa"},
+      {"clue": "Hạt mang điện tích dương $+1$ quyết định số hiệu $Z$ của nguyên tố là gì?", "answer": "PROTON", "aliases": ["P"], "subject": "hoa"},
+      {"clue": "Các nguyên tử có cùng số proton nhưng khác số neutron gọi là gì?", "answer": "ĐỒNG VỊ", "aliases": ["DONG VI"], "subject": "hoa"}
+    ]
+  },
+  {
+    "id": "vcnv_04",
+    "title": "Nhà vật lý của quả táo",
+    "svgKey": "newton",
+    "keyword": "NEWTON",
+    "aliases": ["NIU TON", "ISAAC NEWTON"],
+    "explain": "Isaac Newton đặt nền móng cho cơ học cổ điển với 3 định luật chuyển động, định luật vạn vật hấp dẫn và đơn vị lực newton (N).",
+    "rows": [
+      {"clue": "Tính chất bảo toàn trạng thái đứng yên hoặc chuyển động thẳng đều của vật gọi là gì?", "answer": "QUÁN TÍNH", "aliases": ["QUAN TINH"], "subject": "ly"},
+      {"clue": "Đại lượng đặc trưng cho sự biến đổi vận tốc theo thời gian (đơn vị $\\text{m/s}^2$) là gì?", "answer": "GIA TỐC", "aliases": ["GIA TOC"], "subject": "ly"},
+      {"clue": "Lực cản trở sự trượt giữa hai bề mặt tiếp xúc gọi là lực gì?", "answer": "MA SÁT", "aliases": ["MA SAT"], "subject": "ly"},
+      {"clue": "Theo định luật II Newton, tích khối lượng $m$ nhân gia tốc $a$ ($m \\cdot a$) bằng đại lượng nào?", "answer": "LỰC", "aliases": ["HOP LUC", "HỢP LỰC", "LUC"], "subject": "ly"}
+    ]
+  },
+  {
+    "id": "vcnv_05",
+    "title": "Âm vang buổi đầu dựng nước",
+    "svgKey": "dong_son",
+    "keyword": "TRỐNG ĐỒNG",
+    "aliases": ["TRONG DONG", "TRONG DONG DONG SON", "TRỐNG ĐỒNG ĐÔNG SƠN"],
+    "explain": "Trống đồng Đông Sơn là kiệt tác luyện kim của người Việt cổ thời Văn Lang – Âu Lạc, biểu tượng văn hóa sâu sắc của dân tộc.",
+    "rows": [
+      {"clue": "Nhà nước đầu tiên của người Việt cổ do các vua Hùng dựng nên là gì?", "answer": "VĂN LANG", "aliases": ["VAN LANG"], "subject": "su"},
+      {"clue": "Nền văn hóa khảo cổ nổi tiếng nhất với đồ đồng thời Hùng Vương mang tên gì?", "answer": "ĐÔNG SƠN", "aliases": ["DONG SON"], "subject": "su"},
+      {"clue": "Kim loại màu đỏ chủ yếu pha với thiếc để đúc nên hợp kim đồng là gì?", "answer": "ĐỒNG", "aliases": ["DONG", "CU"], "subject": "hoa"},
+      {"clue": "Hình ảnh trung tâm trên mặt trống có nhiều tia tỏa ra tượng trưng cho thiên thể nào?", "answer": "MẶT TRỜI", "aliases": ["MAT TROI"], "subject": "su"}
+    ]
+  },
+  {
+    "id": "vcnv_06",
+    "title": "Tặng phẩm của sông Nin",
+    "svgKey": "ai_cap",
+    "keyword": "KIM TỰ THÁP",
+    "aliases": ["KIM TU THAP", "PYRAMID"],
+    "explain": "Kim tự tháp Giza (Ai Cập cổ đại) là lăng mộ khổng lồ bằng đá của các Pharaông, thể hiện trình độ hình học và xây dựng phi thường.",
+    "rows": [
+      {"clue": "Con sông dài bồi đắp nên nền văn minh Ai Cập cổ đại là sông gì?", "answer": "SÔNG NIN", "aliases": ["NIN", "NILE", "SONG NIN"], "subject": "su"},
+      {"clue": "Tước hiệu tối cao của các vị vua Ai Cập cổ đại là gì?", "answer": "PHARAÔNG", "aliases": ["PHARAON", "PHARAOH", "PHARAONG"], "subject": "su"},
+      {"clue": "Trong hình học không gian, mỗi mặt bên của kim tự tháp hình chóp tứ giác là hình gì?", "answer": "TAM GIÁC", "aliases": ["TAM GIAC"], "subject": "toan"},
+      {"clue": "Loại chữ viết cổ dùng hình ảnh của người Ai Cập gọi là chữ gì?", "answer": "TƯỢNG HÌNH", "aliases": ["TUONG HINH"], "subject": "su"}
+    ]
+  },
+  {
+    "id": "vcnv_07",
+    "title": "Tương lai xanh của hành tinh",
+    "svgKey": "nang_luong",
+    "keyword": "TÁI TẠO",
+    "aliases": ["TAI TAO", "NANG LUONG TAI TAO", "NĂNG LƯỢNG TÁI TẠO", "RENEWABLE"],
+    "explain": "Năng lượng tái tạo (Mặt Trời, gió, thủy triều...) giúp giảm dấu chân carbon và bảo vệ môi trường sống bền vững.",
+    "rows": [
+      {"clue": "Khí nhà kính chính sinh ra khi đốt nhiên liệu hóa thạch là khí gì?", "answer": "CARBON DIOXIDE", "aliases": ["CO2", "CACBONIC"], "subject": "hoa"},
+      {"clue": "In English Unit 2, what kind of panel converts sunlight directly into electricity?", "answer": "SOLAR", "aliases": ["SOLAR PANEL"], "subject": "anh"},
+      {"clue": "Nguồn năng lượng chuyển động từ không khí làm quay các tuabin cánh quạt lớn gọi là điện gì?", "answer": "ĐIỆN GIÓ", "aliases": ["DIEN GIO", "GIO"], "subject": "ly"},
+      {"clue": "Một trong ba chữ R bảo vệ môi trường có nghĩa tiếng Anh là “tái chế”:", "answer": "RECYCLE", "aliases": ["TAI CHE"], "subject": "anh"}
+    ]
+  },
+  {
+    "id": "vcnv_08",
+    "title": "Bản đồ các nguyên tố",
+    "svgKey": "tuan_hoan",
+    "keyword": "TUẦN HOÀN",
+    "aliases": ["TUAN HOAN", "BANG TUAN HOAN", "BẢNG TUẦN HOÀN"],
+    "explain": "Bảng tuần hoàn (Mendeleev đề xuất năm 1869) sắp xếp các nguyên tố theo chiều tăng dần điện tích hạt nhân $Z$, thể hiện rõ quy luật tuần hoàn.",
+    "rows": [
+      {"clue": "Tập hợp các nguyên tố có cùng số lớp electron xếp thành một hàng ngang gọi là gì?", "answer": "CHU KÌ", "aliases": ["CHU KI", "CHU KY"], "subject": "hoa"},
+      {"clue": "Kim loại kiềm có số hiệu $Z = 11$, kí hiệu hóa học là gì?", "answer": "NA", "aliases": ["SODIUM", "NATRI"], "subject": "hoa"},
+      {"clue": "Phi kim có độ âm điện lớn nhất trong bảng tuần hoàn ($3{,}98$) là nguyên tố nào?", "answer": "FLUORINE", "aliases": ["FLO", "F"], "subject": "hoa"},
+      {"clue": "Cột dọc chứa các khí hầu như không tham gia phản ứng hóa học là nhóm gì?", "answer": "KHÍ HIẾM", "aliases": ["KHI HIEM", "VIIIA"], "subject": "hoa"}
+    ]
+  },
+  {
+    "id": "vcnv_09",
+    "title": "Truyền thống hiếu học ngàn năm",
+    "svgKey": "van_mieu",
+    "keyword": "QUỐC TỬ GIÁM",
+    "aliases": ["QUOC TU GIAM", "VAN MIEU", "VĂN MIẾU"],
+    "explain": "Văn Miếu (1070) – Quốc Tử Giám (1076) là trường đại học đầu tiên của Việt Nam, biểu tượng tôn sư trọng đạo dưới triều Lý.",
+    "rows": [
+      {"clue": "Kinh đô được vua Lý Công Uẩn chọn làm trung tâm đất nước năm 1010 là gì?", "answer": "THĂNG LONG", "aliases": ["THANG LONG", "HA NOI"], "subject": "su"},
+      {"clue": "Những tấm đá khắc tên người đỗ tiến sĩ đặt trên lưng rùa gọi là gì?", "answer": "BIA TIẾN SĨ", "aliases": ["BIA TIEN SI", "BIA DA"], "subject": "su"},
+      {"clue": "Triều đại nào cho xây dựng Văn Miếu năm 1070 và Quốc Tử Giám năm 1076?", "answer": "NHÀ LÝ", "aliases": ["NHA LY", "LY"], "subject": "su"},
+      {"clue": "Trong tứ linh (Long, Lân, Quy, Phụng), con vật đội bia tiến sĩ tượng trưng cho trường thọ là gì?", "answer": "RÙA", "aliases": ["QUY", "RUA"], "subject": "van"}
+    ]
+  },
+  {
+    "id": "vcnv_10",
+    "title": "Mũi tên của đại số & hình học",
+    "svgKey": "vecto",
+    "keyword": "VECTƠ",
+    "aliases": ["VECTOR", "VEC TO"],
+    "explain": "Vectơ là đoạn thẳng có hướng, đóng vai trò nền tảng trong Toán 10 HK1 (tích vô hướng, tọa độ) và mô tả lực, vận tốc trong Vật lý.",
+    "rows": [
+      {"clue": "Đoạn thẳng có mũi tên biểu diễn hướng và độ lớn trong Vật lý dùng để vẽ đại lượng gì?", "answer": "LỰC", "aliases": ["VAN TOC", "LUC"], "subject": "ly"},
+      {"clue": "Độ dài của vectơ có hai điểm đầu và cuối trùng nhau luôn bằng bao nhiêu?", "answer": "0", "aliases": ["KHÔNG", "KHONG"], "subject": "toan"},
+      {"clue": "Hai vectơ vuông góc nhau thì tích vô hướng của chúng bằng bao nhiêu?", "answer": "0", "aliases": ["KHÔNG", "KHONG"], "subject": "toan"},
+      {"clue": "Cặp số $(x; y)$ xác định vị trí một điểm hoặc vectơ trong mặt phẳng gọi là gì?", "answer": "TỌA ĐỘ", "aliases": ["TOA DO"], "subject": "toan"}
+    ]
+  },
+  {
+    "id": "vcnv_11",
+    "title": "Cầu nối tri thức toàn cầu",
+    "svgKey": "internet",
+    "keyword": "INTERNET",
+    "aliases": ["MẠNG INTERNET", "MANG INTERNET", "WWW"],
+    "explain": "Internet là thành tựu cốt lõi của Cách mạng công nghiệp lần thứ 3, kết nối hàng tỷ máy tính và thiết bị trên toàn cầu.",
+    "rows": [
+      {"clue": "Cuộc Cách mạng công nghiệp lần thứ mấy gắn với máy vi tính và mạng toàn cầu?", "answer": "THỨ BA", "aliases": ["3", "BA", "THU 3"], "subject": "su"},
+      {"clue": "English Unit 5: What short word stands for “Artificial Intelligence”?", "answer": "AI", "aliases": ["A I"], "subject": "anh"},
+      {"clue": "Định dạng địa chỉ trang web bắt đầu bằng `https://` viết tắt của giao thức gì?", "answer": "HTTP", "aliases": ["HTTPS"], "subject": "anh"},
+      {"clue": "Thiết bị di động nhỏ gọn kết nối Wifi/4G được dùng phổ biến nhất hiện nay là:", "answer": "SMARTPHONE", "aliases": ["ĐIỆN THOẠI", "DIEN THOAI"], "subject": "anh"}
+    ]
+  },
+  {
+    "id": "vcnv_12",
+    "title": "Nhịp điệu ca dao Việt Nam",
+    "svgKey": "luc_bat",
+    "keyword": "LỤC BÁT",
+    "aliases": ["LUC BAT", "THO LUC BAT", "THƠ LỤC BÁT"],
+    "explain": "Lục bát là thể thơ dân tộc độc đáo của Việt Nam với cặp câu 6 – 8 tiếng luân phiên, vần lưng và nhịp điệu êm ái (Truyện Kiều, ca dao).",
+    "rows": [
+      {"clue": "Câu đầu tiên trong mỗi cặp thơ dân tộc này có đúng bao nhiêu tiếng?", "answer": "6", "aliases": ["SÁU", "SAU"], "subject": "van"},
+      {"clue": "Kiệt tác 3254 câu thơ lục bát của đại thi hào Nguyễn Du tên là gì?", "answer": "TRUYỆN KIỀU", "aliases": ["TRUYEN KIEU", "KIM VAN KIEU"], "subject": "van"},
+      {"clue": "Chữ thứ 6 của câu lục hiệp vần với chữ thứ mấy của câu bát?", "answer": "6", "aliases": ["SÁU", "THU 6", "THỨ SÁU"], "subject": "van"},
+      {"clue": "Thể loại thơ ca dân gian ngắn gọn, giàu tình cảm thường viết bằng thể 6–8 là gì?", "answer": "CA DAO", "aliases": ["CA DAO"], "subject": "van"}
+    ]
+  }
+]

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#072059">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nguyệt Quế 10">
+  <title>Đường Tới Nguyệt Quế 10</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/icons/192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/styles/theme.css">
+  <link rel="stylesheet" href="./assets/styles/stage.css">
+  <link rel="stylesheet" href="./assets/styles/animations.css">
+</head>
+<body>
+  <div id="app" data-theme="olympia" data-round="lobby" data-gfx="high" data-font="md" data-bell="center">
+
+    <!-- Nền sân khấu trường quay Olympia (SVG/CSS GPU 60 FPS) -->
+    <div class="studio-bg" aria-hidden="true">
+      <div class="studio-sunburst"></div>
+      <svg class="studio-dome-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="mtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(186,230,253,0.22)"/>
+            <stop offset="100%" stop-color="rgba(7,32,89,0)"/>
+          </linearGradient>
+        </defs>
+        <!-- Giàn đèn trần kim loại -->
+        <path d="M120,0 L1160,0 L1080,68 L200,68 Z" fill="none" stroke="rgba(148,210,255,0.22)" stroke-width="2"/>
+        <circle cx="320" cy="40" r="8" fill="rgba(250,204,21,0.55)"/>
+        <circle cx="480" cy="52" r="7" fill="rgba(56,189,248,0.6)"/>
+        <circle cx="640" cy="56" r="9" fill="rgba(254,240,138,0.68)"/>
+        <circle cx="800" cy="52" r="7" fill="rgba(56,189,248,0.6)"/>
+        <circle cx="960" cy="40" r="8" fill="rgba(250,204,21,0.55)"/>
+        <!-- Cung sườn tường LED hai bên -->
+        <path d="M0,160 Q140,360 0,590" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="3"/>
+        <path d="M1280,160 Q1140,360 1280,590" fill="none" stroke="rgba(56,189,248,0.25)" stroke-width="3"/>
+        <path d="M38,110 Q210,350 42,610" fill="none" stroke="rgba(250,204,21,0.16)" stroke-width="2"/>
+        <path d="M1242,110 Q1070,350 1238,610" fill="none" stroke="rgba(250,204,21,0.16)" stroke-width="2"/>
+        <!-- Bóng đỉnh núi tuyết sau màn hình LED -->
+        <polygon points="180,520 430,275 560,390 660,210 795,355 920,255 1110,520" fill="url(#mtnGrad)"/>
+        <polygon points="615,274 660,210 704,268 680,258 660,274 640,256" fill="rgba(240,249,255,0.24)"/>
+      </svg>
+      <div class="spotlight sp-left"></div>
+      <div class="spotlight sp-right"></div>
+      <div class="speed-lines"></div>
+      <div class="studio-floor"></div>
+      <div class="studio-dust"></div>
+    </div>
+
+    <!-- Lớp hiệu ứng nổi (Emoji + Pháo giấy) -->
+    <div id="fx-layer" aria-hidden="true"></div>
+    <div id="toast-container" role="status" aria-live="polite"></div>
+
+    <!-- ==================== MÀN 1: SPLASH ==================== -->
+    <section id="screen-splash" class="screen">
+      <div class="splash-wrap">
+        <div id="splash-laurel" class="splash-crest"></div>
+        <h1 class="splash-title">Đường Tới Nguyệt Quế 10</h1>
+        <p class="splash-sub">Gameshow trí tuệ phong cách Olympia • 6 môn Lớp 1 – 10 HK1 (GDPT 2018) • Miễn phí 100%</p>
+        <div id="splash-mode-status" class="mode-pill offline">Đang khởi tạo kho đề…</div>
+        <button id="btn-enter-studio" type="button" class="btn btn-gold" style="font-size:1.08rem;padding:13px 32px;">
+          ▶ VÀO TRƯỜNG QUAY
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN 2: TRANG CHỦ (HUB) ==================== -->
+    <section id="screen-hub" class="screen hidden">
+      <header class="hub-header">
+        <div class="brand-mini">
+          <span id="hub-mini-logo"></span>
+          <span>ĐƯỜNG TỚI NGUYỆT QUẾ 10</span>
+        </div>
+        <div class="header-actions">
+          <span id="hub-net-badge" class="mode-pill offline">Offline / Nội bộ</span>
+          <button type="button" class="btn btn-sm btn-ghost js-open-settings">⚙ Cài đặt</button>
+        </div>
+      </header>
+
+      <div class="hub-body">
+        <div class="card hub-hero">
+          <h2>Chọn chế độ thi đấu</h2>
+          <div class="mode-cards">
+            <button type="button" id="btn-mode-solo" class="mode-card is-solo">
+              <span class="mode-pill offline" style="align-self:flex-start;">Chơi ngay</span>
+              <span class="mode-card-title">🤖 Chơi đơn (3 Bot AI)</span>
+              <span class="mode-card-desc">Không cần mạng hay cấu hình. Đủ 4 vòng thi + Câu hỏi phụ với 3 tính cách Bot.</span>
+            </button>
+            <button type="button" id="btn-mode-local" class="mode-card is-local">
+              <span class="mode-pill local_bc" style="align-self:flex-start;">Cùng máy</span>
+              <span class="mode-card-title">🪟 Nhiều tab cùng máy</span>
+              <span class="mode-card-desc">Dùng <code>BroadcastChannel</code> để test nhanh 2–4 tab (mã phòng, QR, tranh chuông, đấu lại).</span>
+            </button>
+            <button type="button" id="btn-mode-online" class="mode-card is-online">
+              <span id="online-card-pill" class="mode-pill offline" style="align-self:flex-start;">Chưa cài Firebase</span>
+              <span class="mode-card-title">🌐 Phòng Online (Wifi/4G)</span>
+              <span id="online-card-desc" class="mode-card-desc">Cần điền <code>config.js</code> 1 lần (miễn phí Spark). Chưa cấu hình sẽ báo trung thực Offline/Nội bộ.</span>
+            </button>
+          </div>
+
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:6px;font-weight:700;">CẤP ĐỘ KHÓ NHANH:</div>
+            <div class="quick-diff-row" id="hub-diff-row">
+              <button type="button" class="chip-diff" data-diff="easy">🟢 Dễ</button>
+              <button type="button" class="chip-diff active" data-diff="medium">🔵 Vừa (Khá)</button>
+              <button type="button" class="chip-diff" data-diff="hard">🟠 Khó (HSG)</button>
+              <button type="button" class="chip-diff" data-diff="master">🔴 Siêu Khó</button>
+            </div>
+          </div>
+
+          <div class="hub-join-bar">
+            <span style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Vào bằng mã phòng:</span>
+            <input id="hub-join-code" class="input room-code-input" maxlength="5" placeholder="ABCDE" autocomplete="off">
+            <button type="button" id="btn-hub-join" class="btn btn-primary btn-sm">Vào phòng</button>
+            <button type="button" id="btn-hub-spectate" class="btn btn-ghost btn-sm">👁 Xem (Khán giả)</button>
+          </div>
+          <div id="hub-data-note" style="font-size:0.78rem;color:var(--text-dim);"></div>
+        </div>
+
+        <div class="hub-side">
+          <div class="card" style="padding:14px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <div id="hub-profile-avatar" class="avatar-circle"></div>
+              <div style="min-width:0;flex:1;">
+                <div id="hub-profile-name" style="font-family:var(--font-display);font-weight:800;">THÍ SINH 10T1</div>
+                <div id="hub-profile-class" style="font-size:0.78rem;color:var(--text-dim);">Lớp 10T1</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost js-open-settings" data-tab="profile">Sửa</button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-box"><div id="stat-matches" class="stat-num tabular">0</div><div class="stat-lbl">Số trận đã đấu</div></div>
+              <div class="stat-box"><div id="stat-wins" class="stat-num tabular">0</div><div class="stat-lbl">Vòng nguyệt quế</div></div>
+              <div class="stat-box"><div id="stat-best" class="stat-num tabular">0</div><div class="stat-lbl">Điểm cao nhất</div></div>
+              <div class="stat-box"><div id="stat-seen" class="stat-num tabular">0%</div><div class="stat-lbl">Kho đề đã mở</div></div>
+            </div>
+          </div>
+
+          <div class="hub-nav-grid">
+            <button type="button" class="btn btn-ghost" id="btn-open-packs">📚 20 Gói đề</button>
+            <button type="button" class="btn btn-ghost" id="btn-open-mistakes">📕 Sổ tay câu sai</button>
+            <button type="button" class="btn btn-ghost" id="btn-open-season">🏆 Mùa giải</button>
+            <button type="button" class="btn btn-ghost js-open-settings" data-tab="profile">🌐 Cài Firebase / App</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN 3: PHÒNG CHỜ (LOBBY) ==================== -->
+    <section id="screen-lobby" class="screen hidden">
+      <header class="hub-header">
+        <div class="brand-mini">
+          <button type="button" id="btn-lobby-back" class="btn btn-sm btn-ghost">← Trang chủ</button>
+          <span>PHÒNG CHỜ</span>
+          <span id="lobby-mode-pill" class="mode-pill offline">Offline</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm btn-ghost js-open-settings">⚙ Cài đặt</button>
+        </div>
+      </header>
+
+      <div class="lobby-body">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card" style="padding:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <strong>4 BỤC THÍ SINH (Khóa cứng ≤ 4 người thật)</strong>
+              <span id="lobby-seat-hint" style="font-size:0.78rem;color:var(--text-dim);">Chủ phòng bật/tắt Bot AI ở từng ô trống</span>
+            </div>
+            <div id="lobby-seats-grid" class="lobby-seats-grid"></div>
+          </div>
+
+          <div class="spectator-strip">
+            <strong>👁 Ghế Khán giả:</strong>
+            <span id="lobby-spectators">Chưa có khán giả nào. (Người thứ 5 trở lên tự vào ghế này!)</span>
+          </div>
+
+          <div id="lobby-invite-panel" class="invite-box">
+            <div id="lobby-qr-box" class="qr-frame" title="Quét bằng camera iPhone hoặc Android"></div>
+            <div style="flex:1;min-width:190px;display:flex;flex-direction:column;gap:6px;">
+              <div style="font-size:0.78rem;color:var(--text-dim);font-weight:700;">MÃ PHÒNG 5 KÝ TỰ</div>
+              <div id="lobby-room-code" class="room-code-big">-----</div>
+              <div id="lobby-invite-url" style="font-size:0.74rem;color:var(--text-muted);word-break:break-all;"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <button type="button" id="btn-copy-link" class="btn btn-sm btn-primary">📋 Copy link mời</button>
+                <button type="button" id="btn-copy-code" class="btn btn-sm btn-ghost">Copy mã</button>
+              </div>
+              <div id="lobby-honest-warn" style="font-size:0.74rem;color:#fde68a;"></div>
+            </div>
+          </div>
+
+          <div class="emoji-bar" id="lobby-emoji-bar" style="align-self:flex-start;"></div>
+        </div>
+
+        <div class="card lobby-settings">
+          <strong style="font-family:var(--font-display);">THIẾT LẬP TRẬN ĐẤU (Đồng bộ trực tiếp)</strong>
+          <div class="setting-row">
+            <label for="lb-diff">Cấp độ khó</label>
+            <select id="lb-diff" class="input btn-sm">
+              <option value="easy">🟢 Dễ</option>
+              <option value="medium">🔵 Vừa (Khá)</option>
+              <option value="hard">🟠 Khó (HSG)</option>
+              <option value="master">🔴 Siêu Khó</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-dist">Phân bố độ khó</label>
+            <select id="lb-dist" class="input btn-sm">
+              <option value="pure">Thuần cấp</option>
+              <option value="progressive">Tăng dần theo vòng</option>
+              <option value="custom">Tùy chỉnh % (trong Cài đặt)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-scope">Tỷ lệ khối lớp</label>
+            <select id="lb-scope" class="input btn-sm">
+              <option value="mixed">Hỗn hợp 1–10 HK1</option>
+              <option value="10hk1">Chỉ Lớp 10 HK1</option>
+              <option value="1to9">Đấu trường HSG 1–9</option>
+              <option value="custom">Tự chỉnh theo gói</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-preset">Preset luật chơi</label>
+            <select id="lb-preset" class="input btn-sm">
+              <option value="relaxed">Thư giãn (Khuyên dùng)</option>
+              <option value="standard">Tiêu chuẩn</option>
+              <option value="tv">Truyền hình (Gắt)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-length">Độ dài trận</label>
+            <select id="lb-length" class="input btn-sm">
+              <option value="blitz">Tốc chiến (~8 phút)</option>
+              <option value="standard">Trận chuẩn (~20 phút)</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-bonus">Cộng giờ thủ công</label>
+            <select id="lb-bonus" class="input btn-sm">
+              <option value="0">+0s</option>
+              <option value="2">+2s</option>
+              <option value="3">+3s</option>
+              <option value="5">+5s</option>
+              <option value="8">+8s</option>
+              <option value="10">+10s</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="lb-smart">Tự cộng giờ thông minh (+2s Khó / +4s Siêu Khó)</label>
+            <input id="lb-smart" type="checkbox" checked>
+          </div>
+          <div class="setting-row">
+            <label for="lb-advisory">Ban cố vấn tự luận Về đích</label>
+            <input id="lb-advisory" type="checkbox" checked>
+          </div>
+          <div class="setting-row">
+            <label for="lb-vcnv">Chủ đề VCNV</label>
+            <select id="lb-vcnv" class="input btn-sm" style="max-width:210px;">
+              <option value="random">Ngẫu nhiên (12 chủ đề)</option>
+            </select>
+          </div>
+          <button type="button" id="btn-lobby-packs" class="btn btn-sm btn-ghost">📚 Quản lý 20 gói đề (6 môn)</button>
+
+          <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
+            <button type="button" id="btn-lobby-ready" class="btn btn-emerald" style="flex:1;">✓ Sẵn sàng</button>
+            <button type="button" id="btn-lobby-start" class="btn btn-gold" style="flex:1.2;">🚀 BẮT ĐẦU TRẬN</button>
+          </div>
+          <div id="lobby-role-note" style="font-size:0.78rem;color:var(--text-dim);text-align:center;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÀN 4: GIỚI THIỆU 4 THÍ SINH ==================== -->
+    <section id="screen-intro" class="screen hidden">
+      <div id="intro-laurel" style="width:92px;"></div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(1.4rem,3.6vw,2.2rem);margin:8px 0 0;color:var(--accent-gold);text-transform:uppercase;">
+        Chào mừng đến với Đường Tới Nguyệt Quế 10
+      </h2>
+      <p style="margin:6px 0 0;color:var(--text-muted);">4 thí sinh tranh tài qua 4 vòng thi để chạm tay vào Vòng nguyệt quế!</p>
+      <div id="intro-grid" class="intro-grid"></div>
+    </section>
+
+    <!-- ==================== MÀN 5–8: SÂN KHẤU THI ĐẤU (100dvh) ==================== -->
+    <section id="screen-game" class="screen screen-game hidden">
+      <header class="stage-topbar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="btn-game-exit" class="btn btn-sm btn-ghost btn-icon" title="Thoát về Trang chủ">⌂</button>
+          <div>
+            <div id="stage-round-label" class="round-chip">KHỞI ĐỘNG</div>
+            <div id="stage-sub-label" style="font-size:0.68rem;color:var(--text-dim);">Câu 1 / 6</div>
+          </div>
+        </div>
+
+        <div class="timer-wrap">
+          <div id="timer-ring" class="timer-ring">
+            <svg viewBox="0 0 56 56">
+              <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
+              <circle id="timer-arc" cx="28" cy="28" r="24" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+            </svg>
+            <span id="timer-text" class="timer-text tabular">20</span>
+          </div>
+          <div id="phase-label" class="phase-label">Đang đọc đề…</div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="stage-spectator-pill" class="mode-pill local_bc hidden">👁 Khán giả</span>
+          <span id="stage-net-pill" class="mode-pill offline">Solo</span>
+          <button type="button" class="btn btn-sm btn-ghost btn-icon js-open-settings" title="Cài đặt">⚙</button>
+        </div>
+      </header>
+
+      <main class="stage-center" id="stage-center">
+        <!-- Nội dung câu hỏi / VCNV / Gói Về đích / Giải thích được render động tại đây -->
+      </main>
+
+      <div class="stage-actionbar" id="stage-actionbar">
+        <button type="button" id="btn-bell" class="bell-btn" disabled>🔔 BẤM CHUÔNG</button>
+        <div id="bell-status" class="bell-status-pill">Chờ mở chuông</div>
+        <button type="button" id="btn-life-plus10" class="btn btn-sm btn-ghost hidden">+10s nháp</button>
+        <button type="button" id="btn-life-5050" class="btn btn-sm btn-ghost hidden">50 / 50</button>
+        <div class="emoji-bar" id="stage-emoji-bar"></div>
+      </div>
+
+      <footer class="podiums-dock" id="podiums-dock"></footer>
+    </section>
+
+    <!-- ==================== MÀN 9: KẾT QUẢ & VINH DANH ==================== -->
+    <section id="screen-results" class="screen hidden">
+      <header class="hub-header">
+        <div class="brand-mini">🏆 VINH DANH QUÁN QUÂN</div>
+        <div class="header-actions">
+          <button type="button" id="btn-rematch" class="btn btn-gold btn-sm">🔁 Đấu lại cùng phòng</button>
+          <button type="button" id="btn-results-home" class="btn btn-ghost btn-sm">← Trang chủ</button>
+        </div>
+      </header>
+      <div class="results-body">
+        <div class="card champion-banner">
+          <div id="results-laurel" class="laurel-award"></div>
+          <div id="results-champ-title" style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.3rem,3.5vw,2rem);color:var(--accent-gold);">QUÁN QUÂN</div>
+          <div id="results-champ-sub" style="color:var(--text-muted);font-size:0.9rem;"></div>
+        </div>
+
+        <div id="results-rank-grid" class="results-rank-grid"></div>
+
+        <div class="card chart-box">
+          <div style="font-family:var(--font-display);font-weight:800;margin-bottom:8px;">Biểu đồ tích lũy điểm qua 4 vòng thi</div>
+          <div id="results-chart-box"></div>
+        </div>
+
+        <div class="card" style="padding:14px;">
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <button type="button" class="tab-btn active" id="res-tab-mistakes">Xem lại câu sai trong trận</button>
+            <button type="button" class="tab-btn" id="res-tab-season">Tiến độ Mùa giải</button>
+          </div>
+          <div id="results-tab-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: VÀO PHÒNG QUA LINK / MÃ ==================== -->
+    <div id="modal-join" class="modal-backdrop hidden">
+      <div class="modal-panel" style="max-width:460px;">
+        <div class="modal-head">
+          <span>Vào phòng <span id="join-modal-code" style="color:var(--accent-gold);"></span></span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="join-modal-mode-info" class="mode-pill offline" style="align-self:flex-start;"></div>
+          <label style="font-size:0.84rem;font-weight:700;">Tên hiển thị của bạn:</label>
+          <input id="join-name-input" class="input" maxlength="18" placeholder="Ví dụ: Minh Khôi">
+          <label style="font-size:0.84rem;font-weight:700;">Chọn Avatar:</label>
+          <div id="join-avatar-picker" class="avatar-picker"></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-muted);">
+            <input id="join-as-spectator" type="checkbox">
+            Vào thẳng ghế Khán giả (chỉ xem trực tiếp, không bấm chuông)
+          </label>
+          <div id="join-modal-error" style="font-size:0.8rem;color:#fca5a5;"></div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost js-close-modal">Hủy</button>
+          <button type="button" id="btn-join-confirm" class="btn btn-gold">VÀO PHÒNG NGAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: CÀI ĐẶT 5 TAB ==================== -->
+    <div id="modal-settings" class="modal-backdrop hidden">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <span>⚙ Cài đặt</span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-tabs" id="settings-tabs">
+          <button type="button" class="tab-btn active" data-tab="audio">🔊 Âm thanh</button>
+          <button type="button" class="tab-btn" data-tab="gfx">🎨 Đồ họa & Chủ đề</button>
+          <button type="button" class="tab-btn" data-tab="ctrl">🎮 Điều khiển & Giờ</button>
+          <button type="button" class="tab-btn" data-tab="rules">📚 Luật, Độ khó & Kho đề</button>
+          <button type="button" class="tab-btn" data-tab="profile">👤 Hồ sơ & Online</button>
+        </div>
+        <div class="modal-body" id="settings-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary js-close-modal">Xong</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: QUẢN LÝ 20 GÓI ĐỀ ==================== -->
+    <div id="modal-packs" class="modal-backdrop hidden">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <span>📚 Quản lý 20 Gói câu hỏi (6 môn Lớp 1 – 10 HK1)</span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-body" id="packs-body"></div>
+        <div class="modal-foot">
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+            📥 Nhập bộ đề .json riêng
+            <input id="input-import-pack" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button type="button" class="btn btn-primary js-close-modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: SỔ TAY CÂU SAI ==================== -->
+    <div id="modal-mistakes" class="modal-backdrop hidden">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <span>📕 Sổ tay câu sai</span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-body" id="mistakes-body"></div>
+        <div class="modal-foot">
+          <button type="button" id="btn-clear-mistakes" class="btn btn-sm btn-danger">Xóa lịch sử</button>
+          <button type="button" class="btn btn-primary js-close-modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: MÙA GIẢI ==================== -->
+    <div id="modal-season" class="modal-backdrop hidden">
+      <div class="modal-panel" style="max-width:600px;">
+        <div class="modal-head">
+          <span>🏆 Bảng Mùa giải tích lũy</span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-body" id="season-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-primary js-close-modal">Đóng</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: ĐOÁN TỪ KHÓA VCNV ==================== -->
+    <div id="modal-vcnv-kw" class="modal-backdrop hidden">
+      <div class="modal-panel" style="max-width:440px;">
+        <div class="modal-head">
+          <span>🔔 Trả lời Từ khóa Vượt chướng ngại vật</span>
+          <button type="button" class="btn btn-sm btn-ghost js-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="vcnv-kw-mask-preview" class="kw-slots"></div>
+          <input id="vcnv-kw-input" class="input" placeholder="Nhập Từ khóa (không bắt buộc dấu)..." autocomplete="off">
+          <div style="font-size:0.78rem;color:#fde68a;">Đoán sai sẽ nghỉ 1 hàng ngang kế tiếp (tối đa 2 lượt/người).</div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost js-close-modal">Hủy</button>
+          <button type="button" id="btn-vcnv-kw-submit" class="btn btn-gold">CHỐT TỪ KHÓA</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Thứ tự script chuẩn (KHÔNG build step, tương thích GitHub Pages & file://) -->
+  <script src="./config.js"></script>
+  <script src="./data/fallback-bundle.js"></script>
+  <script src="./js/math-parser.js"></script>
+  <script src="./js/qr.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/svg-graphics.js"></script>
+  <script src="./js/video-player.js"></script>
+  <script src="./js/generator.js"></script>
+  <script src="./js/question-engine.js"></script>
+  <script src="./js/network.js"></script>
+  <script src="./js/game-engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
